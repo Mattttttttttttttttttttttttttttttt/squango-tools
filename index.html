@@ -4,13 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SquanGo Tools</title>
+    <link rel="icon" href="./favicon.svg" sizes="any">
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
     <header>
         <div class="header-content">
-            <div class="brand"><span class="b-sq">Squan</span><span class="b-go">Go</span></div>
+            <span class="brand-word"><span class="b-sq">Squan</span><span class="b-go">Go</span></span>
+            <div class="header-divider"></div>
+            <button type="button" class="tool-switcher" id="tool-switcher" aria-haspopup="listbox" aria-expanded="false" aria-label="Switch tool">
+                <img class="brand-icon" src="./favicon.svg" alt="">
+                <svg class="switcher-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </button>
+            <nav class="tool-nav" id="tool-nav" aria-label="Tools"></nav>
+            <div class="tool-menu" id="tool-menu" role="listbox" hidden></div>
             <div class="header-right">
                 <button class="theme-btn" id="theme-btn" aria-label="Toggle light/dark tool">
                     <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -33,12 +43,8 @@
     </header>
 
     <main class="workspace">
+        <h1 class="page-title">Tools</h1>
         <section class="panel">
-            <div class="field">
-                <label class="field-label" id="tool-label">Tool</label>
-                <div id="tool-dropdown" role="listbox" aria-labelledby="tool-label"></div>
-            </div>
-
             <div class="field">
                 <label class="field-label" for="input-field">Input</label>
                 <input type="text" id="input-field" class="text-input" autocomplete="off" spellcheck="false">

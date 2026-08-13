@@ -18,7 +18,7 @@ export const TOOLS = {
             const { score, sliceStart } = lib.rateAlg(input);
             const pref = sliceStart === "/" ? "You should upslice the alg."
                 : sliceStart === "\\" ? "You should downslice the alg."
-                : "You could probably either upslice or downslice the alg.";
+                    : "You could probably either upslice or downslice the alg.";
             return `Alg rating: ${score.toFixed(2)}\n${pref}`;
         },
     },
